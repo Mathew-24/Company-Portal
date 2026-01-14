@@ -1,0 +1,40 @@
+
+<div class="card">
+  <h2>Join Us</h2>
+
+  <form (ngSubmit)="submit()">
+    <label>
+      Name
+      <input name="name" [(ngModel)]="model.name" required>
+    </label>
+
+    <label>
+      Email
+      <input name="email" [(ngModel)]="model.email" type="email" required>
+    </label>
+
+    <label>
+      Role
+      <select name="role" [(ngModel)]="model.role">
+        <option>Partner</option>
+        <option>Supplier</option>
+        <option>Affiliate</option>
+      </select>
+    </label>
+
+    <label>
+      <input name="newsletter" type="checkbox" [(ngModel)]="model.newsletter">
+      Subscribe to newsletter
+    </label>
+
+    <button type="submit" [disabled]="!model.name || !model.email">Submit</button>
+    <button type="button" (click)="reset()">Reset</button>
+  </form>
+
+  <h3>Live Preview</h3>
+  <pre>{{ model | json }}</pre>
+
+  <div *ngIf="submitted">
+    <p>Thanks, {{ model.name }}! We’ll reach you at {{ model.email }}.</p>
+  </div>
+</div>

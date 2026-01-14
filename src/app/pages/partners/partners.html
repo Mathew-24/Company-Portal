@@ -1,0 +1,25 @@
+
+<div class="card">
+  <h2>Partners</h2>
+  <button (click)="toggleActiveFilter()">
+    {{ showOnlyActive ? 'Show All' : 'Show Only Active' }}
+  </button>
+
+  <ul>
+    <li *ngFor="let p of filteredPartners"
+        [appHighlight]="p.isLocal ? '#d1fae5' : ''"
+        [ngClass]="{ 'muted': !p.active }">
+
+      <strong>{{ p.name }}</strong>
+      <span *ngIf="p.isLocal">• Local partner</span>
+
+      <ng-container [ngSwitch]="p.tier">
+        <span class="badge gold"   *ngSwitchCase="'gold'">Gold</span>
+        <span class="badge silver" *ngSwitchCase="'silver'">Silver</span>
+        <span class="badge bronze" *ngSwitchDefault>Bronze</span>
+      </ng-container>
+
+      <em *ngIf="!p.active">(inactive)</em>
+    </li>
+  </ul>
+</div>

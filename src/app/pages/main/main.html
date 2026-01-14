@@ -1,0 +1,17 @@
+
+<div class="card">
+  <img [src]="logoUrl" [alt]="companyName + ' logo'">
+  <h1 [style.color]="accentColor">{{ companyName }}</h1>
+  <p>{{ tagline }}</p>
+
+  <ul>
+    <li>Launched: {{ launchYear }}</li>
+    <li>Years active: {{ yearsActive }}</li>
+    <li>Registered users: {{ users | number }}</li>
+    <li>We are hiring: {{ isHiring ? 'Yes' : 'No' }}</li>
+  </ul>
+
+  <button [disabled]="!isHiring" title="{{ isHiring ? 'Open roles available' : 'No openings' }}">
+    Apply Now
+  </button>
+</div>

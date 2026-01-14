@@ -1,0 +1,47 @@
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 120ms ease;
+}
+.item:hover {
+  background: #f9fafb;
+}
+
+.item .left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.item .name {
+  font-weight: 600;
+}
+
+.item .meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.muted { opacity: 0.6; }
+
+/* Example highlight (if you use appHighlight directive) */
+.item.highlighted {
+  background: #d1fae5; /* emerald-100 */
+}

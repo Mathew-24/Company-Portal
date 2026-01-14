@@ -1,0 +1,15 @@
+
+<div class="card">
+  <h2>About Us</h2>
+  <p>We partner with innovators to deliver high-impact solutions across the region.</p>
+
+  <button (click)="toggleMore()">Toggle Details</button>
+  <button (click)="incrementClicks()">Clicked {{ clickCount }} times</button>
+
+  <div *ngIf="showMore" style="margin-top: .5rem;">
+    <p>Founded with a mission to connect businesses and communities.</p>
+    <input placeholder="Type any key..." (keyup)="captureKey($event)">
+    <p *ngIf="lastKey">Last key pressed: <strong>{{ lastKey }}</strong></p>
+  </div>
+</div>
+``
